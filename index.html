@@ -108,7 +108,7 @@ section{padding:46px 0}
 .dress.in .circles span:nth-child(4){transition-delay:.36s}.dress.in .circles span:nth-child(5){transition-delay:.48s}
 .looks{margin:0 0 18px;font-family:var(--script);font-weight:400;font-size:clamp(38px,10vw,50px);line-height:1.12;color:var(--olive)}
 .look-buttons{position:relative;display:grid;gap:10px;width:min(100% - 56px,240px);margin:0 auto}
-.look-buttons .btn{min-height:46px;border-radius:12px}
+.look-buttons .btn{display:grid;place-items:center;min-height:46px;border-radius:12px}
 .look-buttons .ladies{background:#715649}
 .look-arrow{position:absolute;left:calc(100% + 3px);top:-16px;width:24px;height:46px;fill:none;stroke:var(--olive);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .look-dialog{width:min(620px,calc(100% - 32px));max-height:calc(100% - 32px);margin:auto;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);overscroll-behavior:contain}
@@ -257,8 +257,8 @@ body.opened #music.have{display:flex}
       </div>
       <h3 class="looks">Идеи образов</h3>
       <div class="look-buttons">
-        <button type="button" class="btn ladies" aria-haspopup="dialog" aria-controls="looks-women">Для дам</button>
-        <button type="button" class="btn" aria-haspopup="dialog" aria-controls="looks-men">Для джентльменов</button>
+        <a class="btn ladies" href="img/dress-code-women.png" aria-controls="looks-women">Для дам</a>
+        <a class="btn" href="img/dress-code-men.png" aria-controls="looks-men">Для джентльменов</a>
         <svg class="look-arrow" viewBox="0 0 24 46" aria-hidden="true">
           <path d="M16 2C29 15 22 39 3 41m6-5-6 5 7 3"/>
         </svg>
@@ -268,14 +268,14 @@ body.opened #music.have{display:flex}
           <h3 id="looks-women-title">Для дам</h3>
           <form method="dialog"><button class="btn close-look" autofocus>Закрыть</button></form>
         </header>
-        <img class="look-photo" src="img/dress-code-women.png" alt="Четыре платья в шоколадных, кофейных и светло-бежевых оттенках" width="1448" height="1086" loading="lazy">
+        <img class="look-photo" src="img/dress-code-women.png" alt="Четыре платья в шоколадных, кофейных и светло-бежевых оттенках" width="1448" height="1086">
       </dialog>
       <dialog class="look-dialog" id="looks-men" aria-labelledby="looks-men-title">
         <header>
           <h3 id="looks-men-title">Для джентльменов</h3>
           <form method="dialog"><button class="btn close-look" autofocus>Закрыть</button></form>
         </header>
-        <img class="look-photo" src="img/dress-code-men.png" alt="Бежевый костюм и сочетания брюк с рубашками или поло в кофейной гамме" width="1536" height="1024" loading="lazy">
+        <img class="look-photo" src="img/dress-code-men.png" alt="Бежевый костюм и сочетания брюк с рубашками или поло в кофейной гамме" width="1536" height="1024">
       </dialog>
     </section>
 
@@ -355,9 +355,14 @@ body.opened #music.have{display:flex}
 /* Адрес веб-приложения Google Apps Script. Пусто = демо-режим (ответы хранятся в этом браузере). */
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxeZL2K_00RI_WE021YPseos8Xt9VuKItHTdEKml7o7egZzhaFoolaVJPJSgqxk_cApSA/exec';
 
-document.querySelectorAll('.look-buttons button').forEach(button => {
-  button.addEventListener('click', () => {
-    document.getElementById(button.getAttribute('aria-controls')).showModal();
+document.querySelectorAll('.look-buttons a').forEach(link => {
+  const dialog = document.getElementById(link.getAttribute('aria-controls'));
+  if (typeof dialog?.showModal !== 'function') return;
+  link.setAttribute('aria-haspopup', 'dialog');
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    dialog.showModal();
+    event.preventDefault();
   });
 });
 
